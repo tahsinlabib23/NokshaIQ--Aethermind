@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NokshaIQ Prototype</title>
+  <meta name="description" content="NokshaIQ clickable prototype: year-round fashion-trend forecasts and Bangla stock plans for small online clothing sellers in Bangladesh. Sample data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236434df' stroke='%23252b3a' stroke-width='3'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23ffd05b' font-family='Arial' font-weight='700'%3EN%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">N</span>
+        <div>
+          <div class="brand-name">NokshaIQ</div>
+          <div class="brand-sub">নকশা · trend forecaster</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a href="#home" data-view="home"><span>Home</span></a>
+        <a href="#calendar" data-view="calendar"><span>Trend calendar</span></a>
+        <a href="#forecast" data-view="forecast"><span>Forecast</span></a>
+        <a href="#catalogue" data-view="catalogue"><span>Catalogue</span></a>
+        <a href="#scan" data-view="scan"><span>Scan photo</span></a>
+        <a href="#agent" data-view="agent"><span>Agent</span></a>
+        <a href="#plan" data-view="plan"><span>Stock plan</span></a>
+        <a href="#impact" data-view="impact"><span>Impact</span></a>
+      </nav>
+      <div class="shop-card">
+        <div class="shop-name">User's Saree Ghor</div>
+        <div class="muted small">Demo shop · Facebook page · Dhaka</div>
+      </div>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <!-- HOME -->
+      <section id="view-home" class="view" aria-labelledby="h-home">
+        <header class="view-head">
+          <div>
+            <h1 id="h-home">Good morning, User</h1>
+            <p class="muted">Here is what will sell in the coming weeks, and what to do about it.</p>
+          </div>
+          <div class="shapes" aria-hidden="true">
+            <span class="sh sh-circle"></span><span class="sh sh-arch"></span><span class="sh sh-tri"></span><span class="sh sh-block"></span>
+          </div>
+        </header>
+        <div class="grid home-grid">
+          <div class="card span-2">
+            <h2>Coming up</h2>
+            <ol class="countdown" id="countdown"></ol>
+          </div>
+          <div class="card">
+            <h2>Act now</h2>
+            <ul class="alerts" id="alerts"></ul>
+          </div>
+          <div class="card span-3">
+            <div class="row-between">
+              <h2>Rising in the next 6 weeks</h2>
+              <a class="link" href="#calendar">See the full year</a>
+            </div>
+            <div class="rising" id="rising"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR -->
+      <section id="view-calendar" class="view" aria-labelledby="h-cal" hidden>
+        <header class="view-head">
+          <div>
+            <h1 id="h-cal">Trend calendar 2027</h1>
+            <p class="muted">Forecast demand for each colour, fabric, print and cut, week by week. Darker = higher demand. Click a row to see its forecast.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Filter">
+            <button class="on" data-group="All">All</button>
+            <button data-group="Colour">Colour</button>
+            <button data-group="Fabric">Fabric</button>
+            <button data-group="Print">Print</button>
+            <button data-group="Cut">Cut</button>
+          </div>
+        </header>
+        <div class="card">
+          <div class="heat-wrap"><div class="heat" id="heat"></div></div>
+          <div class="legend">
+            <span>Low</span><span class="ramp"></span><span>High</span>
+            <span class="leg-today"><i></i> Today (demo)</span>
+            <span class="leg-fest"><i></i> Festival</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORECAST -->
+      <section id="view-forecast" class="view" aria-labelledby="h-fc" hidden>
+        <header class="view-head">
+          <div>
+            <h1 id="h-fc">Forecast</h1>
+            <p class="muted">2027 forecast versus last year. Lunar festivals move about 11 days earlier every year, so last year's peaks arrive too late.</p>
+          </div>
+          <label class="select">
+            <span class="sr-only">Attribute</span>
+            <select id="attr-select"></select>
+          </label>
+        </header>
+        <div class="grid fc-grid">
+          <div class="card span-2">
+            <div class="chart-box"><canvas id="fc-chart" aria-label="Forecast chart"></canvas></div>
+          </div>
+          <div class="card" id="fc-insight"></div>
+        </div>
+      </section>
+
+      <!-- CATALOGUE -->
+      <section id="view-catalogue" class="view" aria-labelledby="h-cat" hidden>
+        <header class="view-head">
+          <div>
+            <h1 id="h-cat">My catalogue</h1>
+            <p class="muted">The vision model tags every product photo, and each tag gets its own forecast.</p>
+          </div>
+          <a class="btn" href="#scan">+ Add product photo</a>
+        </header>
+        <div class="products" id="products"></div>
+      </section>
+
+      <!-- SCAN -->
+      <section id="view-scan" class="view" aria-labelledby="h-scan" hidden>
+        <header class="view-head">
+          <div>
+            <h1 id="h-scan">Scan a product photo</h1>
+            <p class="muted">Pick any clothing photo. It stays on your device: nothing is uploaded in this prototype.</p>
+          </div>
+        </header>
+        <div class="grid scan-grid">
+          <div class="card">
+            <label class="drop" id="drop">
+              <input type="file" id="file" accept="image/*" />
+              <img id="preview" alt="" hidden />
+              <span id="drop-text"><strong>Choose a photo</strong><br /><span class="muted">or drop it here</span></span>
+            </label>
+            <button class="btn ghost" id="sample-btn" type="button">Use a sample photo</button>
+          </div>
+          <div class="card" id="scan-result">
+            <h2>Detected tags</h2>
+            <p class="muted">Tags will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- AGENT -->
+      <section id="view-agent" class="view" aria-labelledby="h-ag" hidden>
+        <header class="view-head">
+          <div>
+            <h1 id="h-ag">NokshaIQ agent</h1>
+            <p class="muted">Ask in Bangla or English. The agent reads your forecasts and catalogue, then plans, prices and writes posts.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Language">
+            <button class="on" data-lang="bn">বাংলা</button>
+            <button data-lang="en">English</button>
+          </div>
+        </header>
+        <div class="card chat">
+          <div class="msgs" id="msgs" aria-live="polite"></div>
+          <div class="chips" id="chips"></div>
+          <form class="composer" id="composer">
+            <input id="ask" autocomplete="off" placeholder="Type a question…" aria-label="Ask the agent" />
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- PLAN -->
+      <section id="view-plan" class="view" aria-labelledby="h-plan" hidden>
+        <header class="view-head">
+          <div>
+            <h1 id="h-plan">Stock plan · next 14 weeks</h1>
+            <p class="muted">What to buy, how many, at what price, and by when. Plus what to clear.</p>
+          </div>
+          <button class="btn" id="csv" type="button">Download CSV</button>
+        </header>
+        <div class="stats" id="plan-stats"></div>
+        <div class="card table-card">
+          <h2>Buy</h2>
+          <div class="table-wrap"><table id="plan-table"></table></div>
+        </div>
+        <div class="card table-card">
+          <h2>Clear with a discount</h2>
+          <div class="table-wrap"><table id="clear-table"></table></div>
+        </div>
+      </section>
+      <!-- IMPACT -->
+      <section id="view-impact" class="view" aria-labelledby="h-imp" hidden>
+        <header class="view-head">
+          <div>
+            <h1 id="h-imp">Impact report</h1>
+            <p class="muted">Less unsold stock after each festival means more income for the seller and less textile waste. Sample projection for this demo shop; the pilot will measure it from real sales.</p>
+          </div>
+        </header>
+        <div class="stats" id="imp-stats"></div>
+        <div class="grid fc-grid">
+          <div class="card span-2">
+            <h2>Leftover pieces after each festival</h2>
+            <div class="chart-box imp-chart"><canvas id="imp-chart" aria-label="Leftover pieces before and with NokshaIQ, by festival"></canvas></div>
+          </div>
+          <div class="card sdg-card" id="imp-sdg"></div>
+        </div>
+        <div class="card table-card imp-table">
+          <h2>By festival</h2>
+          <div class="table-wrap"><table id="imp-table"></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="data.js?v=26"></script>
+  <script src="app.js?v=26"></script>
+</body>
+</html>
