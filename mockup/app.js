@@ -64,7 +64,7 @@ function renderHome() {
 function spark(a) {
   const pts = [];
   for (let i = 0; i <= 10; i++) pts.push([i * 16, 34 - (a.curve(TODAY_W + i) / 100) * 30]);
-  return `<svg viewBox="0 0 160 36" width="100%" height="36" aria-hidden="true"><polyline fill="none" stroke="#6434df" stroke-width="2.5" points="${pts.map((p) => p.join(",")).join(" ")}"/></svg>`;
+  return `<svg viewBox="0 0 160 36" width="100%" height="36" aria-hidden="true"><polyline fill="none" stroke="#5e1620" stroke-width="2" points="${pts.map((p) => p.join(",")).join(" ")}"/></svg>`;
 }
 
 /* ---------- calendar heatmap ---------- */
@@ -103,7 +103,7 @@ function drawHeat() {
 }
 function heatColor(v) {
   const t = Math.max(0, Math.min(1, v / 100));
-  const a = [241, 235, 255], b = [100, 52, 223];
+  const a = [246, 239, 229], b = [94, 22, 32];
   return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",")})`;
 }
 // tooltip for anything with data-tip
@@ -134,15 +134,15 @@ const festLines = {
     let lastLabel = -1e9;
     FESTIVALS.forEach((f) => {
       const px = x.getPixelForValue((f.date - YEAR_START) / (7 * 864e5));
-      ctx.strokeStyle = "rgba(255,120,197,.85)"; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(184,135,47,.85)"; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(px, ar.top); ctx.lineTo(px, ar.bottom); ctx.stroke();
       if (px - lastLabel < 16) return;
       lastLabel = px;
       ctx.save(); ctx.translate(px + 3, ar.top + 4); ctx.rotate(Math.PI / 2);
-      ctx.fillStyle = "#253044"; ctx.font = "600 11px 'Instrument Sans', 'Noto Sans Bengali', sans-serif"; ctx.fillText(f.en.replace(" (approx.)", "").replace(" (Oct, approx.)", ""), 0, 0); ctx.restore();
+      ctx.fillStyle = "#3a1016"; ctx.font = "600 11px Arial, 'Noto Sans Bengali', sans-serif"; ctx.fillText(f.en.replace(" (approx.)", "").replace(" (Oct, approx.)", ""), 0, 0); ctx.restore();
     });
     const tx = x.getPixelForValue(TODAY_W);
-    ctx.setLineDash([]); ctx.strokeStyle = "#253044"; ctx.lineWidth = 2.5;
+    ctx.setLineDash([]); ctx.strokeStyle = "#3a1016"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(tx, ar.top); ctx.lineTo(tx, ar.bottom); ctx.stroke();
     ctx.restore();
   },
@@ -156,23 +156,23 @@ function showForecast(key) {
   const data = {
     labels,
     datasets: [
-      { label: "2027 forecast", data: fc, borderColor: "#6434df", borderWidth: 3, pointRadius: 0, tension: .35 },
-      { label: "Last year (2026)", data: ly, borderColor: "#8f8da0", borderDash: [6, 4], borderWidth: 2, pointRadius: 0, tension: .35 },
+      { label: "2027 forecast", data: fc, borderColor: "#5e1620", borderWidth: 3, pointRadius: 0, tension: .35 },
+      { label: "Last year (2026)", data: ly, borderColor: "#c2a98c", borderDash: [6, 4], borderWidth: 2, pointRadius: 0, tension: .35 },
     ],
   };
   const opts = {
     responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
     interaction: { mode: "index", intersect: false },
     plugins: {
-      legend: { labels: { filter: (i) => !["Upper", "Lower"].includes(i.text), font: { family: "Instrument Sans", weight: "600" }, color: "#253044" } },
+      legend: { labels: { filter: (i) => !["Upper", "Lower"].includes(i.text), font: { family: "Arial", weight: "600" }, color: "#3a1016" } },
       tooltip: { filter: (i) => !["Upper", "Lower"].includes(i.dataset.label), callbacks: { title: (i) => "Week of " + fmtDate(weekDate(i[0].parsed.x)), label: (i) => `${i.dataset.label}: ${Math.round(i.parsed.y)}/100` } },
     },
     scales: {
       x: { type: "linear", min: 0, max: WEEKS - 1, grid: { display: false }, afterBuildTicks: (ax) => { ax.ticks = [...Array(12).keys()].map((m) => ({ value: (new Date(2027, m, 1) - YEAR_START) / (7 * 864e5) })); }, ticks: { autoSkip: false, maxRotation: 0, callback: (v, i) => (innerWidth < 600 && i % 2 ? "" : new Date(YEAR_START.getTime() + v * 7 * 864e5 + 864e5).toLocaleDateString("en-GB", { month: "short" })) } },
-      y: { min: 0, max: 100, title: { display: true, text: "Demand index" }, grid: { color: "#ece9f2" } },
+      y: { min: 0, max: 100, title: { display: true, text: "Demand index" }, grid: { color: "#efe6da" } },
     },
   };
-  if (typeof Chart !== "undefined") { Chart.defaults.font.family = "'Instrument Sans', 'Noto Sans Bengali', sans-serif"; Chart.defaults.color = "#5d6478"; }
+  if (typeof Chart !== "undefined") { Chart.defaults.font.family = "Arial, 'Noto Sans Bengali', sans-serif"; Chart.defaults.color = "#7a5a5e"; }
   if (typeof Chart === "undefined") {
     $(".chart-box").innerHTML = `<p class="muted">Chart library could not load (offline?).</p>`;
   } else if (chart) { chart.data = data; chart.update(); }
@@ -400,8 +400,8 @@ function renderImpact() {
 
   $("#imp-sdg").innerHTML = `
     <h2>SDG progress</h2>
-    <div class="sdg"><span class="sdg-k">SDG 12.5</span><p><strong>${avoided} fewer unsold garments</strong> this year, so less textile waste from leftover festival stock.</p></div>
-    <div class="sdg"><span class="sdg-k">SDG 8.3</span><p><strong>${taka(saved)} more income</strong> kept by one small seller, instead of being lost to clearance sales.</p></div>
+    <div class="sdg"><span class="sdg-k">SDG 8.3</span><p><strong>Main target.</strong> ${taka(saved)} more income kept by one small seller this year, and ${taka(freed)} of cash freed to grow the business, instead of being lost to clearance sales.</p></div>
+    <div class="sdg"><span class="sdg-k sdg-also">Also 12.5</span><p>${avoided} fewer unsold garments, so less textile waste from leftover festival stock.</p></div>
     <p class="note">How we will measure it in the pilot: stock bought and sold per festival, from the seller's own sales data, compared with the same festival the year before.</p>`;
 
   $("#imp-table").innerHTML = `<thead><tr><th>Festival</th><th>Bought</th><th>Leftover before</th><th>Leftover with NokshaIQ</th><th>Sell-through</th><th>Saved</th></tr></thead><tbody>` +
@@ -417,15 +417,15 @@ function renderImpact() {
     data: {
       labels: IMPACT.map((r) => r.fest),
       datasets: [
-        { label: "Before (guessing)", data: IMPACT.map((r) => r.leftBefore), backgroundColor: "#d9d7e3", borderColor: "#252b3a", borderWidth: 2, borderRadius: 6 },
-        { label: "With NokshaIQ", data: IMPACT.map((r) => r.leftAfter), backgroundColor: "#6434df", borderColor: "#252b3a", borderWidth: 2, borderRadius: 6 },
+        { label: "Before (guessing)", data: IMPACT.map((r) => r.leftBefore), backgroundColor: "#e3d3c3", borderColor: "#5e1620", borderWidth: 1.5, borderRadius: 2 },
+        { label: "With NokshaIQ", data: IMPACT.map((r) => r.leftAfter), backgroundColor: "#5e1620", borderColor: "#5e1620", borderWidth: 1.5, borderRadius: 2 },
       ],
     },
     options: {
       responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
-      plugins: { legend: { labels: { color: "#253044", font: { family: "Instrument Sans", weight: "600" } } },
+      plugins: { legend: { labels: { color: "#3a1016", font: { family: "Arial", weight: "600" } } },
         tooltip: { callbacks: { label: (i) => `${i.dataset.label}: ${i.parsed.y} pieces left` } } },
-      scales: { x: { grid: { display: false } }, y: { beginAtZero: true, title: { display: true, text: "Unsold pieces" }, grid: { color: "#ece9f2" } } },
+      scales: { x: { grid: { display: false } }, y: { beginAtZero: true, title: { display: true, text: "Unsold pieces" }, grid: { color: "#efe6da" } } },
     },
   });
 }
